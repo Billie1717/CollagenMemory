@@ -1,0 +1,67 @@
+/Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data
+
+
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data/Equilibration_Fraction0.10
+get -r Equilibration_Fraction0.10/Images_nc1_seed*
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data/Equilibration_Fraction0.20
+get -r Equilibration_Fraction0.20/Images_nc1_seed*
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data/Equilibration_Fraction0.56
+get -r Equilibration_Fraction0.56/Images_nc1_seed*
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data/Equilibration_Fraction0.75
+get -r Equilibration_Fraction0.75/Images_nc1_seed*
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data/XStretch85_Fraction0.10
+get -r XStretch85_Fraction0.10/Images_nc1_seed*
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data/XStretch85_Fraction0.20
+get -r XStretch85_Fraction0.20/Images_nc1_seed*
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data/XStretch85_Fraction0.56
+get -r XStretch85_Fraction0.56/Images_nc1_seed*
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data/XStretch85_Fraction0.75
+get -r XStretch85_Fraction0.75/Images_nc1_seed*
+
+
+
+Pipeline new bond remodelling:
+
+NC1 folder:
+
+RUNS="0.80:1,4,6 0.90:1,2,6"
+STR_NEV=500 STR_BP=0.01 RUNS="$RUNS" PHASES=stretch MODES="inert nc1" bash GaussianNC1.sh
+python NC1_CollectData.py --runs $RUNS --stretch-nev 500 --stretch-bp 0.01
+python NC1_CollectData.py --runs $RUNS --stretch-nev 500 --stretch-bp 0.01 --mode nc1
+
+7S fixed folder:
+
+RUNS="0.80:1,3,5 0.90:1,2,3"
+STR_NEV=500 STR_BP=0.01 RUNS="$RUNS" PHASES=stretch MODES="inert 7s" bash GaussianS7.sh
+python S7_CollectData.py --runs $RUNS --stretch-nev 500 --stretch-bp 0.01
+python S7_CollectData.py --runs $RUNS --stretch-nev 500 --stretch-bp 0.01 --mode 7s
+
+Something like for copying data: 
+cd /nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/NC1Perturbations/FigNC1Mutants_Data
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/FigNC1Mutants/FigNC1Mutants_Data
+get -f -r XStretch85_Nev500_BP0.01_Fraction0.20
+get -f -r XStretch85_Nev500_BP0.01_Fraction0.10
+
+get -f -r XStretch100_Nev500_BP0.01_Fraction0.20
+get -f -r XStretch100_Nev500_BP0.01_Fraction0.10
+
+cd /nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/7SPerturbations_Fix/Fig7sMutants_Fixed_Data/                                      
+lcd /Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/Figures/Fig7sMutants_Fixed/Fig7sMutants_Fixed_Data
+get -f -r XStretch100_Nev500_BP0.01_Fraction0.20
+get -f -r XStretch100_Nev500_BP0.01_Fraction0.10
+
+Matlab run_AFT_NC1_Data and run_AFT_7s_Data as before
+
+
+May need to re-collect equilibrium data for plotting as these stretches probably start from different start positions. 
+
+
+Both versions use tstep 0.01, so comparing them with each other is fine. For comparison with the original non-mutant runs (tstep 0.005), convert to time as discussed.
+
+get -r XStretch85_Nev500_BP0.01_Fraction0.10
+get -r XStretch85_Nev500_BP0.01_Fraction0.20
+
+get -r Equilibration_Fraction0.10
+get -r Equilibration_Fraction0.20
+get -r Equilibration_Fraction0.56
+get -r Equilibration_Fraction0.75

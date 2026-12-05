@@ -1,0 +1,2 @@
+winsize_px,overlap_percentage,neighbourhood_radius,figures
+56,50,2,0
