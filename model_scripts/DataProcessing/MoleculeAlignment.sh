@@ -1,4 +1,6 @@
 #!/bin/bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RUN_ROOT=${RUN_ROOT:-$PWD}   # simulation output root: the folder that contains Alignment/, 7sPerturbation/, ... (edit or export RUN_ROOT)
 #module load python3/recommended
 NumMols=15680 #dens0.05 OG 15680
 name='run_makebonds_densvar/run_dens0.05_teq3e6_Frames100_tstep0.01_Nev1000_MP1.0_BP0.1_MD0.65_BD1.8_seed1/'
@@ -31,13 +33,13 @@ name2='run_Remodelrun_dens0.05_Xstretch0.0_trel2e7_Frames100_tstep0.005_Nev1000_
 # name2='run_makebonds_densvarrun_dens0.05_teq3e6_Frames100_tstep0.01_Nev1000_MP1.0_BP0.1_MD0.65_BD1.8_seed1'
 for seed in 1
 do
-filepattern0='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Alignment/'${name}'/dumplin/'
-fileOut='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Alignment/Data/MolAlign'${name2}'.txt'
-fileOut2='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Alignment/Data/MolAlignPBC'${name2}'.txt'
+filepattern0="${RUN_ROOT}"'/Alignment/'${name}'/dumplin/'
+fileOut="${RUN_ROOT}"'/Alignment/Data/MolAlign'${name2}'.txt'
+fileOut2="${RUN_ROOT}"'/Alignment/Data/MolAlignPBC'${name2}'.txt'
 echo ${filepattern1}
 for filename in ${filepattern0}*; do
 echo ${filename}
-python /nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/model2_dumbell/scripts/Analysis/MoleculeAngle.py ${filename} ${fileOut} ${NumMols}
-#python /nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/model2_dumbell/scripts/Analysis/MoleculeAngle_PBC.py ${filename} ${fileOut2} ${NumMols}
+python "${SCRIPT_DIR}/MoleculeAngle.py" ${filename} ${fileOut} ${NumMols}
+#python "${SCRIPT_DIR}/MoleculeAngle_PBC.py" ${filename} ${fileOut2} ${NumMols}
 done
 done

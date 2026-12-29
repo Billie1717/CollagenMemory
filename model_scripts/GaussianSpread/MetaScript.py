@@ -68,7 +68,7 @@ pip install ovito
         f.write('filename="dump.run_T1.'+time_strList[t]+'.lammpstrj"\n')
         f.write('dataname=Gaussian'+time_strList[t]+'\n')
         f.write('fractagged='+FracTagged+'\n')
-        f.write('python /nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/GaussianSpread/PointSpreadSingle.py ${trajdir} ${filename} ${dataname} ${fractagged}')
+        f.write('python '+os.path.join(os.path.dirname(os.path.abspath(__file__)),'PointSpreadSingle.py')+' ${trajdir} ${filename} ${dataname} ${fractagged}')
         
         f.close()
         command = 'sbatch '+runscriptfilename

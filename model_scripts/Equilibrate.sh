@@ -1,4 +1,6 @@
 #!/bin/bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+INIT_DIR=${INIT_DIR:-$SCRIPT_DIR/Initial_config}   # folder with the initial .lammpsdata configurations (see Initial_config/Readme.md)
 #module load python3/recommended
 Time_Eq=3e6
 NumFrames=100
@@ -8,10 +10,10 @@ MP=1.0
 MD=0.65
 Nevery=1000
 tstep=0.01
-#input='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Initial_DataFiles/dumbbells_lattice_slab_n48020_bl3.00_Lx164.00_rho1.500e-01.lammpsdata'
-#input='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Initial_DataFiles/dumbbells_lattice_slab_n32000_bl3.00_Lx164.00_rho1.000e-01.lammpsdata'
-input='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Initial_DataFiles/dumbbells_lattice_slab_n15680_bl3.00_Lx164.00_rho5.000e-02.lammpsdata'
-#input='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Initial_DataFiles/dumbbells_lattice_slab_n8000_bl3.00_Lx164.00_rho2.500e-02.lammpsdata'
+#input="${INIT_DIR}"'/dumbbells_lattice_slab_n48020_bl3.00_Lx164.00_rho1.500e-01.lammpsdata'
+#input="${INIT_DIR}"'/dumbbells_lattice_slab_n32000_bl3.00_Lx164.00_rho1.000e-01.lammpsdata'
+input="${INIT_DIR}"'/dumbbells_lattice_slab_n15680_bl3.00_Lx164.00_rho5.000e-02.lammpsdata'
+#input="${INIT_DIR}"'/dumbbells_lattice_slab_n8000_bl3.00_Lx164.00_rho2.500e-02.lammpsdata'
 dens=0.05
 for seed in 6 #7 #4 5 #1 2 3
 do

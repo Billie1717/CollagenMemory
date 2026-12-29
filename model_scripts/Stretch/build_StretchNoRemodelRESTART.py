@@ -275,7 +275,9 @@ mkdir dumplin dumplin_bonds restart
 printf $RANDOM > lseed.dat
 printf $RANDOM > vseed.dat
 
-mpirun -np 1 /nfs/scistore26/saricgrp/bmeadowc/Scratch/lammps-15Jun2023/src/lmp_mpi -in collagen.in
+# EDIT: path to your LAMMPS build (lammps-15Jun2023 with the REACTION files from lammps_src/), or just 'lmp_mpi' if it is on your PATH
+LAMMPS_EXE=lmp_mpi
+mpirun -np 1 ${LAMMPS_EXE} -in collagen.in
 \n''')
     f.close()
 

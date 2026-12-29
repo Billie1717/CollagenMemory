@@ -1,8 +1,10 @@
 #!/bin/bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RUN_ROOT=${RUN_ROOT:-$PWD}   # simulation output root: the folder that contains Alignment/, 7sPerturbation/, ... (edit or export RUN_ROOT)
 #module load python3/recommended
-#foldername='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Alignment/run_stretchNoRemodel_Xstretch1.5/run_dens'${dens}'_teq3e6_Frames100_tstep0.005_Nev1000_MP1.0_BP0.1_MD0.65_BD1.8_seed1'
-#foldername='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Alignment/run_stretchNoRemodel_Xstretch'${XStretch}'/run_dens'${dens}'_Xstretch'${XStretch}'_teq3e6_Frames100_tstep'${tstep}'_Nev1000_MP1.0_BP0.1_MD0.65_BD1.8_seed'${seed}
-#foldername='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Alignment/run_stretchNoRemodel_FROMData2/run_dens'${dens}'_Xstretch'${XStretch}'_teq3e6_Frames100_tstep0.01_Nev1000_MP1.0_BP0.1_MD0.65_BD1.8_seed'${seed}
+#foldername="${RUN_ROOT}"'/Alignment/run_stretchNoRemodel_Xstretch1.5/run_dens'${dens}'_teq3e6_Frames100_tstep0.005_Nev1000_MP1.0_BP0.1_MD0.65_BD1.8_seed1'
+#foldername="${RUN_ROOT}"'/Alignment/run_stretchNoRemodel_Xstretch'${XStretch}'/run_dens'${dens}'_Xstretch'${XStretch}'_teq3e6_Frames100_tstep'${tstep}'_Nev1000_MP1.0_BP0.1_MD0.65_BD1.8_seed'${seed}
+#foldername="${RUN_ROOT}"'/Alignment/run_stretchNoRemodel_FROMData2/run_dens'${dens}'_Xstretch'${XStretch}'_teq3e6_Frames100_tstep0.01_Nev1000_MP1.0_BP0.1_MD0.65_BD1.8_seed'${seed}
 Time_Str=1e5
 Time_Rel=3e6
 Time_InitRel=0 #1e5
@@ -26,9 +28,9 @@ for FracTagged in 0.44 #0.25 #0.44 #0.25 #0.56 0.75
 do
 for XStretch in 1.0 #0.85 #1.5 #0.05 #0.01
 do
-#foldername='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/7sPerturbation/runs_Stretch/run_frac'${FracTagged}'_tStr1e5_tRel1e7_tInitRel2e5_Xtretch'${XStretch}'_Frames100_tstep0.01_Nev1000_MP1.0_BP'${BP}'_MD0.65_BD1.8_seed'${seed}
-foldername='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/7sPerturbation/runs_Stretch/runRESTART_frac0.44_tStr1e5_tRel1e7_tInitRel2e5_Xtretch1.0_Frames100_tstep0.01_Nev1000_MP1.0_BP0.005_MD0.65_BD1.8_seed1'
-#foldername='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/7sPerturbation/run_makebonds/run_dens0.05_frac'${FracTagged}'_teq3e6_Frames100_tstep0.01_Nev1000_MP1.0_BP0.005_MD0.65_BD1.8_seed'${seed}
+#foldername="${RUN_ROOT}"'/7sPerturbation/runs_Stretch/run_frac'${FracTagged}'_tStr1e5_tRel1e7_tInitRel2e5_Xtretch'${XStretch}'_Frames100_tstep0.01_Nev1000_MP1.0_BP'${BP}'_MD0.65_BD1.8_seed'${seed}
+foldername="${RUN_ROOT}"'/7sPerturbation/runs_Stretch/runRESTART_frac0.44_tStr1e5_tRel1e7_tInitRel2e5_Xtretch1.0_Frames100_tstep0.01_Nev1000_MP1.0_BP0.005_MD0.65_BD1.8_seed1'
+#foldername="${RUN_ROOT}"'/7sPerturbation/run_makebonds/run_dens0.05_frac'${FracTagged}'_teq3e6_Frames100_tstep0.01_Nev1000_MP1.0_BP0.005_MD0.65_BD1.8_seed'${seed}
 foldernameadd=${foldername}'/GaussianSpread/'
 mkdir ${foldernameadd}
 echo "added folder" ${foldernameadd}

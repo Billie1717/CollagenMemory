@@ -1,0 +1,10 @@
+# pip equivalent of environment.yml:   pip install -r requirements.txt
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.12
+pillow>=9
+jupyterlab
+# optional: only needed to re-render LAMMPS frames in model_scripts/GaussianSpread/
+ovito

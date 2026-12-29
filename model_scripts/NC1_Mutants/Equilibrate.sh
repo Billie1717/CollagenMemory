@@ -1,4 +1,6 @@
 #!/bin/bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+INIT_DIR=${INIT_DIR:-$SCRIPT_DIR/../Initial_config}   # folder with the initial .lammpsdata configurations (see Initial_config/Readme.md)
 #module load python3/recommended
 Time_Eq=3e6
 NumFrames=100
@@ -17,7 +19,7 @@ for BP in 0.005 #0.05 #0.01
 do
 for frac in 0.50 #0.56 #0.75
 do
-input='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Initial_DataFiles/dumbbells_NC1_frac'${frac}'_n15680_bl3.00_Lx164.00_rho5.000e-02.lammpsdata'
+input="${INIT_DIR}"'/dumbbells_NC1_frac'${frac}'_n15680_bl3.00_Lx164.00_rho5.000e-02.lammpsdata'
 foldernameadd='run_makebonds/run_dens'${dens}'_frac'${frac}'_teq'${Time_Eq}'_Frames'${NumFrames}'_tstep'${tstep}'_Nev'${Nevery}'_MP'${MP}'_BP'${BP}'_MD'${MD}'_BD'${BD}'_seed'${seed}
 mkdir ${foldernameadd}
 cp ${input} ${foldernameadd}'/data'

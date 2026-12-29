@@ -1,4 +1,5 @@
 #!/bin/bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 #module load python3/recommended
 Time_Str=1e5
 Time_Rel=3e6
@@ -20,7 +21,7 @@ for BD in 1.8
 do
 for BP in 0.05 #0.01
 do
-input='/nfs/scistore26/saricgrp/bmeadowc/Scratch/Collagen/NargessProject/Ablations/datafiles/run_data'${DataID}'_T1.465000.restart'
+input="${SCRIPT_DIR}"'/SimulationsStartFromRestartFile/run_data'${DataID}'_T1.465000.restart'
 foldernameadd='run_FirstAblations/runNoRemodAblate_tStr'${Time_Str}'_tRel'${Time_Rel}'_tInitRel'${Time_InitRel}'_DataID'${DataID}'_Xstretch'${XStretch}'_Frames'${NumFrames}'_tstep'${tstep}'_Nev'${Nevery}'_MP'${MP}'_BP'${BP}'_MD'${MD}'_BD'${BD}'_seed'${seed}
 mkdir ${foldernameadd}
 cp ${input} ${foldernameadd}'/data'

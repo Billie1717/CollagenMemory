@@ -168,21 +168,23 @@ GithubCode/
 
 **Simulations**
 
-- **LAMMPS** version `lammps-15Jun2023`. LAMMPS must be **built with the
-  custom `REACTION` package source files in `lammps_src/`** — replace
-  `src/REACTION/fix_bond_react.{cpp,h}` in the LAMMPS source tree with the
-  versions in this repo, then build as usual.
+- **LAMMPS** version `lammps-15Jun2023` (exactly this release), built with the
+  `MOLECULE` and `REACTION` packages and with the **custom `fix_bond_react.{cpp,h}`
+  from `lammps_src/`** in place of `src/REACTION/fix_bond_react.{cpp,h}`
+  (build steps in [`lammps_src/README.md`](lammps_src/README.md)).
+- Tell the runscripts where your executable is: the `build_*.py` scripts write a
+  `LAMMPS_EXE=lmp_mpi` line into each runscript; edit it, or put `lmp_mpi` on your `PATH`.
+- The shell launchers are written for SLURM (`sbatch`) with `module load gcc openmpi`
+  lines in the generated runscripts; adapt these to your cluster.
 - A C++ compiler (for building LAMMPS).
 - MPI (optional) for parallel runs.
 
 **Analysis & plotting**
 
-- Python ≥ 3.9
-- `numpy`, `scipy`, `pandas`, `matplotlib`, `seaborn`, `jupyter`
+- Python ≥ 3.9 with `numpy`, `scipy`, `pandas`, `matplotlib`, `seaborn`, `pillow`, `jupyter`
+  — install with `conda env create -f environment.yml` or `pip install -r requirements.txt`
 - AFT (Alignment by Fourier Transform) workflow — Marcotti, S. et al. (2021) 10.3389/fcomp.2021.745831
 - OVITO (for opening the `.ovito` snapshot scenes)
-
-> TODO: add an `environment.yml` or `requirements.txt`.
 
 ---
 
@@ -215,11 +217,15 @@ cd ../../Figures/FigAlignment
 jupyter lab Alignment.ipynb
 ```
 
-Each notebook expects to be run from its own folder, with the `Data/` folder
-sitting next to it. The data paths inside the notebooks are currently
-hard-coded as
-`/Users/billiemeadowcroft/Dropbox/Collagen/NargessPlotting/GithubCode/...`
-— **TODO: replace these with relative paths so the notebooks are portable.**
+Each notebook must be run **from its own folder** (e.g. `Figures/FigAlignment/`): all
+data and output paths are relative (`Data/`, `Plots/`, or `../<OtherFigureFolder>/` where a
+notebook compares two datasets), so nothing needs editing after cloning.
+
+The shell launchers in `model_scripts/` find their sibling files relative to the script
+itself (`Initial_config/`, `SimulationsStartFromRestartFile/`, the analysis `.py` files).
+The only things to set are the simulation output root for the post-processing scripts
+(`export RUN_ROOT=/path/to/your/runs`, default: the current directory) and the LAMMPS
+executable (see Requirements).
 
 ---
 

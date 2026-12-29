@@ -1,0 +1,18 @@
+# Python environment for the analysis and plotting notebooks (Figures/) and the analysis scripts.
+# Create with:   conda env create -f environment.yml && conda activate bm-memory-sims
+# (The simulations themselves need LAMMPS, not Python: see lammps_src/README.md.)
+name: bm-memory-sims
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.9
+  - numpy>=1.24
+  - scipy>=1.10
+  - pandas>=2.0
+  - matplotlib>=3.7
+  - seaborn>=0.12
+  - pillow>=9        # AFT image analysis / snapshot images (aft_py.py, Snapshots_*.py)
+  - jupyterlab
+  - pip
+  - pip:
+      - ovito        # optional: only needed to re-render LAMMPS frames in model_scripts/GaussianSpread/
